@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="description" content="Hadeel SkinCare - منتجات طبيعية للعناية بالبشرة. تقشير عميق، ترطيب مكثف، تفتيح البشرة">
+    <title>Hadeel SkinCare - العناية الطبيعية ببشرتك</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1e3a8a;
+            --navy-2: #3b82f6;
+            --navy-light: #93c5fd;
+            --navy-extra-light: #dbeafe;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --gray-light: #f1f5f9;
+            --gray-border: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --accent: #d4af37;
+            --accent-light: #fbbf24;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 4px rgba(30, 58, 138, 0.07);
+            --shadow-md: 0 6px 18px rgba(30, 58, 138, 0.08);
+            --shadow-lg: 0 10px 30px rgba(30, 58, 138, 0.10);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* الهيدر المحسن */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            padding: 0.7rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--navy-2);
+            transition: var(--transition);
+        }
+
+        .logo:hover i {
+            transform: rotate(15deg);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* قائمة التنقل المحسنة */
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--navy);
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--navy-extra-light);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--navy-extra-light), var(--gray-light));
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 15px;
+            width: calc(100% - 30px);
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* زر السلة المحسن */
+        .cart-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--navy);
+            padding: 12px 24px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--success);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 2px solid var(--white);
+        }
+
+        /* زر القائمة للجوال */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--navy);
+            cursor: pointer;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--navy-extra-light);
+        }
+
+        /* القسم الأول المحسن */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            margin-top: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            color: white;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--navy);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .hero-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 8px solid var(--white);
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .image-placeholder p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* قسم الميزات */
+        .features {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--off-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--gray-border);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* قسم المنتجات */
+        .products-preview {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--gray-light) 100%);
+        }
+
+        .products-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--gray-border);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: var(--off-white);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--navy);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: var(--navy-2);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .product-price::before {
+            content: "₪";
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+
+        /* قسم الشهادات */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .testimonial-card {
+            background: var(--off-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-border);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .author-info h4 {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* قسم الاشتراك - تم تعديله */
+        .newsletter {
+            padding: 60px 0;
+            background: var(--white);
+            text-align: center;
+            border-top: 1px solid var(--gray-border);
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .newsletter h2 {
+            font-size: 1.8rem;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-rating {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--gray-border);
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--off-white);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* الفوتر */
+        .footer {
+            background: linear-gradient(135deg, var(--text-dark) 0%, #0f172a 100%);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-2));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-top: 1px solid var(--gray-border);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .stat {
+                min-width: 100px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input,
+            .newsletter-btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* تحسينات الصور */
+        .image-error {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--navy-extra-light), var(--gray-light));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .image-error i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .image-error p {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* تحميل الصور */
+        .image-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gray-light) 25%, var(--white) 50%, var(--gray-light) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-spa"></i>
+                    <div class="logo-text">
+                        <h1>Hadeel SkinCare</h1>
+                        <p>العناية الطبيعية ببشرتك</p>
+                    </div>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link active">الرئيسية</a>
+                    <a href="products.html" class="nav-link">المنتجات</a>
+                    <a href="about.html" class="nav-link">من نحن</a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>السلة</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الأول -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>اكتشفي جمال بشرتك مع Hadeel SkinCare</h1>
+                    <p>نقدم لك أفضل منتجات العناية بالبشرة الطبيعية المصنوعة بعناية فائقة لتحصلي على بشرة نضرة ومشرقة. جربي منتجاتنا واستمتعي بفوائدها الفريدة.</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="products.html" class="btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            استعرض المنتجات
+                        </a>
+                        <a href="./images/image22.jpeg" class="btn btn-secondary">
+                            <i class="fas fa-star"></i>
+                            مميزاتنا
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">عميل راضي</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">منتجات طبيعية</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">⭐ 4.9</span>
+                            <span class="stat-label">تقييم العملاء</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="./images/image22.jpeg" alt="Hadeel SkinCare - منتجات العناية بالبشرة الطبيعية" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display: none;">
+                        <i class="fas fa-spa"></i>
+                        <p>Hadeel SkinCare</p>
+                        <p style="font-size: 1rem; margin-top: 10px;">منتجات العناية بالبشرة الطبيعية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختارين منتجاتنا؟</h2>
+                <p>نحن نقدم حلولاً طبيعية وفعالة للعناية ببشرتك، مصممة خصيصاً لتحقيق أفضل النتائج</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>تقشير عميق</h3>
+                    <p>منتجاتنا تساعد على إزالة الجلد الميت والتخفيف من مظهر جلد الوزّة، لتحصلي على بشرة ناعمة ومشرقة.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>ترطيب مكثف</h3>
+                    <p>تركيباتنا الغنية بالزيوت الطبيعية ترطب البشرة بعمق وتعالج نشفان الجلد، لتبقى بشرتك ناعمة وصحية.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>تفتيح البشرة</h3>
+                    <p>تساهم منتجاتنا في تفتيح وتوحيد لون الجسم بشكل ملحوظ، لتحصلي على بشرة أكثر إشراقاً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section class="products-preview" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>منتجاتنا المميزة</h2>
+                <p>استعرضي تشكيلتنا المميزة من أفضل منتجات العناية بالبشرة</p>
+            </div>
+            
+            <div class="products-slider">
+                <!-- المنتج 1 - بكج العناية المتكامل -->
+                <div class="product-card" onclick="window.location.href='products.html'">
+                    <div class="product-image">
+                        <div class="image-loading"></div>
+                        <img src="./images/image1.jpeg" alt="بكج العناية المتكامل - Hadeel SkinCare"
+                             onload="this.previousElementSibling.style.display='none';"
+                             onerror="this.style.display='none'; this.previousElementSibling.style.display='none';">
+                        <span class="product-badge">الأكثر مبيعاً</span>
+                        <div class="image-error" style="display: none;">
+                            <i class="fas fa-gift"></i>
+                            <p>بكج العناية المتكامل</p>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">البكجات</div>
+                        <h3 class="product-title">بكج العناية المتكامل</h3>
+                        <p class="product-description">مجموعة متكاملة تضم أفضل منتجات العناية بالبشرة لنتائج مثالية.</p>
+                        <div class="product-price">170</div>
+                    </div>
+                </div>
+                
+                <!-- المنتج 2 - مقشر الفانيلا -->
+                <div class="product-card" onclick="window.location.href='products.html'">
+                    <div class="product-image">
+                        <div class="image-loading"></div>
+                        <img src="./images/image2.jpeg" alt="مقشر الفانيلا للجسم - Hadeel SkinCare"
+                             onload="this.previousElementSibling.style.display='none';"
+                             onerror="this.style.display='none'; this.previousElementSibling.style.display='none';">
+                        <span class="product-badge">جديد</span>
+                        <div class="image-error" style="display: none;">
+                            <i class="fas fa-scrubber"></i>
+                            <p>مقشر الفانيلا</p>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">المقشرات</div>
+                        <h3 class="product-title">مقشر الفانيلا للجسم</h3>
+                        <p class="product-description">تقشير عميق مع ترطيب غني برائحة فانيلا جذابة.</p>
+                        <div class="product-price">60</div>
+                    </div>
+                </div>
+                
+                <!-- المنتج 3 - الصابونة المغربية -->
+                <div class="product-card" onclick="window.location.href='products.html'">
+                    <div class="product-image">
+                        <div class="image-loading"></div>
+                        <img src="./images/image3.jpeg" alt="الصابونة المغربية - Hadeel SkinCare"
+                             onload="this.previousElementSibling.style.display='none';"
+                             onerror="this.style.display='none'; this.previousElementSibling.style.display='none';">
+                        <div class="image-error" style="display: none;">
+                            <i class="fas fa-soap"></i>
+                            <p>الصابونة المغربية</p>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">الصابون</div>
+                        <h3 class="product-title">الصابونة المغربية</h3>
+                        <p class="product-description">تفتيح وتوحيد لون البشرة مع إزالة الجلد الميت.</p>
+                        <div class="product-price">70</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="products.html" class="btn" style="padding: 16px 40px;">
+                    <i class="fas fa-chevron-left"></i>
+                    عرض جميع المنتجات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشهادات -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>ماذا يقول عملاؤنا؟</h2>
+                <p>انظري إلى تجارب الآخرين مع منتجاتنا</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "منتجات Hadeel SkinCare غيرت بشرتي تماماً! بعد استخدام البكج المتكامل أصبحت بشرتي ناعمة ومشرقة. أنصح الجميع بتجربتها."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">س</div>
+                    <div class="author-info">
+                        <h4>سارة محمد</h4>
+                        <p>عميلة منذ 6 أشهر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاشتراك المعدل -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>انضمي إلى مجتمعنا</h2>
+                <p>تابعينا على وسائل التواصل الاجتماعي لتحصلي على أحدث العروض والنصائح</p>
+                
+                <div class="newsletter-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="rating-text">تقييم 4.9 من 5</div>
+                </div>
+                
+                <div class="social-links" style="justify-content: center;">
+                    <a href="https://wa.me/972525988584" class="social-link" target="_blank" aria-label="واتساب">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/hadeel.k_beauty" class="social-link" target="_blank" aria-label="انستجرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hadeel SkinCare</h3>
+                    <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 15px; font-size: 0.95rem;">
+                        متجر متخصص في منتجات العناية بالبشرة الطبيعية المصنوعة يدوياً.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="products.html"><i class="fas fa-shopping-bag"></i> المنتجات</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            kilanyhadeel2@gmail.com
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            0525988584
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© <span id="currentYear">2024</span> Hadeel SkinCare. جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 5px; font-size: 0.85rem;">تم التصميم بواسطة <a href="https://instagram.com/webcraft_studio.1" target="_blank" style="color: var(--accent);">WebCraft Studio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة إلى أعلى الصفحة">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث سنة الفوتر
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // إدارة القائمة للجوال
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                this.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // تأثير التمرير على الهيدر
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // زر العودة للأعلى
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // تحديث عدد المنتجات في السلة
+            function updateCartCount() {
+                try {
+                    const cart = JSON.parse(localStorage.getItem('hadeelCart') || '[]');
+                    const total = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                    document.getElementById('cartCount').textContent = total;
+                } catch (e) {
+                    console.error('Error updating cart count:', e);
+                }
+            }
+            
+            // معالجة أخطاء الصور
+            function handleImageErrors() {
+                document.querySelectorAll('.product-image img').forEach(img => {
+                    img.addEventListener('error', function() {
+                        this.style.display = 'none';
+                        const loadingElement = this.previousElementSibling;
+                        if (loadingElement && loadingElement.classList.contains('image-loading')) {
+                            loadingElement.style.display = 'none';
+                        }
+                        
+                        // إظهار البديل
+                        const errorDiv = this.nextElementSibling;
+                        if (errorDiv && errorDiv.classList.contains('image-error')) {
+                            errorDiv.style.display = 'flex';
+                        }
+                    });
+                    
+                    img.addEventListener('load', function() {
+                        const loadingElement = this.previousElementSibling;
+                        if (loadingElement && loadingElement.classList.contains('image-loading')) {
+                            loadingElement.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // تشغيل معالجة أخطاء الصور
+            handleImageErrors();
+            
+            // تحديث عدد المنتجات عند التحميل
+            updateCartCount();
+            
+            // إضافة تأثيرات للصور عند التحميل
+            setTimeout(() => {
+                document.querySelectorAll('.product-card').forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100 + (index * 100));
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
