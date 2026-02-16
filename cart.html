@@ -335,10 +335,12 @@
             display: flex;
             gap: 15px;
             margin-top: 10px;
+            flex-wrap: wrap;
         }
 
         .region-option {
             flex: 1;
+            min-width: 120px;
             text-align: center;
             padding: 15px;
             border: 2px solid var(--gray-border);
@@ -1075,12 +1077,13 @@
             // تحديث السنة
             document.getElementById('currentYear').textContent = new Date().getFullYear();
             
-            // متغيرات الشحن
+            // متغيرات الشحن - تمت إضافة باقة أو جت بسعر 40 شيكل
             let selectedRegion = null;
             const shippingPrices = {
                 'south': 50,
                 'north': 40,
-                'other': 30
+                'other': 30,
+                'baka': 40  // تمت إضافة باقة أو جت بسعر توصيل 40 شيكل
             };
             
             // متغيرات الدفع
@@ -1213,7 +1216,7 @@
                                         <div class="region-option ${selectedRegion === 'south' ? 'selected' : ''}" 
                                              onclick="selectRegion('south')">
                                             <i class="fas fa-map-marker-alt"></i>
-                                            <div>جنوب </div>
+                                            <div>جنوب</div>
                                             <span class="region-price">${shippingPrices.south} ₪</span>
                                         </div>
                                         <div class="region-option ${selectedRegion === 'north' ? 'selected' : ''}" 
@@ -1227,6 +1230,12 @@
                                             <i class="fas fa-map-marker-alt"></i>
                                             <div>وادي عاره</div>
                                             <span class="region-price">${shippingPrices.other} ₪</span>
+                                        </div>
+                                        <div class="region-option ${selectedRegion === 'baka' ? 'selected' : ''}" 
+                                             onclick="selectRegion('baka')">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <div>باقة أو جت</div>
+                                            <span class="region-price">${shippingPrices.baka} ₪</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1381,12 +1390,13 @@
                 showNotification(`تم اختيار الدفع عبر ${method === 'whatsapp' ? 'واتساب' : 'بت'}`, 'success');
             }
             
-            // الحصول على اسم المنطقة
+            // الحصول على اسم المنطقة - تمت إضافة باقة أو جت
             function getRegionName(region) {
                 const names = {
                     'south': 'جنوب',
                     'north': 'شمال',
-                    'other': 'وادي عاره'
+                    'other': 'وادي عاره',
+                    'baka': 'باقة أو جت'  // تمت إضافة اسم المنطقة الجديدة
                 };
                 return names[region] || region;
             }
@@ -1701,3 +1711,7 @@
     </script>
 </body>
 </html>
+
+   
+            
+    
